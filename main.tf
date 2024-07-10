@@ -17,9 +17,13 @@ data "aws_subnet" "existing_subnet" {
   id = "subnet-0298f9decefed7e24"
 }
 
-#data "aws_subnet" "public_subnet" {
-  #id = "subnet-084d44183f05b104f"
-#}
+data "aws_subnet" "public_subnet" {
+  id = "subnet-084d44183f05b104f"
+}
+
+data "aws_route53_zone" "main" {
+  name = "hicloudtechnology.com"  # Replace with your domain name
+}
 
 # ECS Cluster
 resource "aws_ecs_cluster" "nginx_cluster" {
@@ -73,6 +77,45 @@ resource "aws_ecs_task_definition" "nginx" {
   ])
 }
 
+# Load Balancer
+resource "aws_lb" "nginx_lb" {
+  name               = "nginx-lb"
+  internal           = false
+  load_balancer_type = "application"
+  security_groups    = [data.aws_security_group.existing_sg.id]
+  subnets            = [data.aws_subnet.existing_subnet.id, data.aws_subnet.public_subnet.id]
+}
+
+# Target Group
+resource "aws_lb_target_group" "nginx_tg" {
+  name     = "nginx-tg"
+  port     = 80
+  protocol = "HTTP"
+  vpc_id   = data.aws_vpc.existing_vpc.id
+  target_type = "ip"
+
+  health_check {
+    interval            = 30
+    path                = "/"
+    protocol            = "HTTP"
+    timeout             = 5
+    healthy_threshold   = 2
+    unhealthy_threshold = 2
+  }
+}
+
+# Load Balancer Listener
+resource "aws_lb_listener" "nginx_listener" {
+  load_balancer_arn = aws_lb.nginx_lb.arn
+  port              = "80"
+  protocol          = "HTTP"
+
+  default_action {
+    type             = "forward"
+    target_group_arn = aws_lb_target_group.nginx_tg.arn
+  }
+}
+
 # ECS Service
 resource "aws_ecs_service" "nginx_service" {
   name            = "nginx-service"
@@ -81,11 +124,29 @@ resource "aws_ecs_service" "nginx_service" {
   launch_type     = "FARGATE"
 
   network_configuration {
-    #subnets          = [data.aws_subnet.existing_subnet.id, data.aws_subnet.public_subnet.id]
-    subnets          = [data.aws_subnet.existing_subnet.id]
+    subnets          = [data.aws_subnet.existing_subnet.id, data.aws_subnet.public_subnet.id]
     security_groups  = [data.aws_security_group.existing_sg.id]
     assign_public_ip = true
   }
 
+  load_balancer {
+    target_group_arn = aws_lb_target_group.nginx_tg.arn
+    container_name   = "nginx"
+    container_port   = 80
+  }
+
   desired_count = 1
+}
+
+# Route 53 Record
+resource "aws_route53_record" "nginx_record" {
+  zone_id = data.aws_route53_zone.main.zone_id
+  name    = "nginx.example.com"  # Replace with your desired subdomain
+  type    = "A"
+
+  alias {
+    name                   = aws_lb.nginx_lb.dns_name
+    zone_id                = aws_lb.nginx_lb.zone_id
+    evaluate_target_health = true
+  }
 }
