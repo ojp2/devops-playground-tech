@@ -141,7 +141,7 @@ resource "aws_ecs_service" "nginx_service" {
 # Route 53 Record
 resource "aws_route53_record" "nginx_record" {
   zone_id = data.aws_route53_zone.main.zone_id
-  name    = "nginx.example.com"  # Replace with your desired subdomain
+  name    = "tech"  # Replace with your desired subdomain
   type    = "A"
 
   alias {
