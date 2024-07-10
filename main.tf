@@ -14,7 +14,7 @@ data "aws_security_group" "existing_sg" {
 }
 
 data "aws_subnet" "existing_subnet" {
-  id = "subnet-0298f9decefed7e24"
+  id = "subnet-0b344b16b026d38df"
 }
 
 data "aws_subnet" "public_subnet" {
