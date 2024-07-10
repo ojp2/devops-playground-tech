@@ -6,15 +6,15 @@ provider "aws" {
 
 # Data sources to fetch existing resources
 data "aws_vpc" "existing_vpc" {
-  id = "vpc-xxxxxxxx"
+  id = "vpc-09cefe47a91560e21"
 }
 
 data "aws_security_group" "existing_sg" {
-  id = "sg-xxxxxxxx"
+  id = "sg-011cdf87e3e1bee20"
 }
 
 data "aws_subnet" "existing_subnet" {
-  id = "subnet-xxxxxxxx"
+  id = "subnet-0298f9decefed7e24"
 }
 
 # ECS Cluster
