@@ -13,11 +13,11 @@ data "aws_security_group" "existing_sg" {
   id = "sg-011cdf87e3e1bee20"
 }
 
-data "aws_subnets" "existing_subnet" {
+data "aws_subnet" "existing_subnet" {
   id = "subnet-0298f9decefed7e24"
 }
 
-data "aws_subnets" "public_subnet" {
+data "aws_subnet" "public_subnet" {
   id = "subnet-084d44183f05b104f"
 }
 
@@ -81,7 +81,7 @@ resource "aws_ecs_service" "nginx_service" {
   launch_type     = "FARGATE"
 
   network_configuration {
-    subnets          = concat(data.aws_subnet.existing_subnet.ids, data.aws_subnet.public_subnet.ids)
+    subnets          = [data.aws_subnet.existing_subnet.id, data.aws_subnet.public_subnet.id]
     security_groups  = [data.aws_security_group.existing_sg.id]
     assign_public_ip = true
   }
