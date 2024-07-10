@@ -17,6 +17,10 @@ data "aws_subnet" "existing_subnet" {
   id = "subnet-0298f9decefed7e24"
 }
 
+data "aws_subnet" "public_subnet" {
+  id = "subnet-084d44183f05b104f"
+}
+
 # ECS Cluster
 resource "aws_ecs_cluster" "nginx_cluster" {
   name = "nginx-cluster"
@@ -77,7 +81,7 @@ resource "aws_ecs_service" "nginx_service" {
   launch_type     = "FARGATE"
 
   network_configuration {
-    subnets          = [data.aws_subnet.existing_subnet.id]
+    subnets          = concat(data.aws_subnet.existing_subnet.id, data.aws_subnet.public_subnet.id)
     security_groups  = [data.aws_security_group.existing_sg.id]
     assign_public_ip = true
   }
