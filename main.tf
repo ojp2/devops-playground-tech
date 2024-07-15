@@ -6,7 +6,7 @@
 
 # Data sources to fetch existing resources
 #data "aws_vpc" "existing_vpc" {
-  id =# "vpc-09cefe47a91560e21"
+  #id =# "vpc-09cefe47a91560e21"
 #}
 
 #data "aws_security_group" "existing_sg" {
