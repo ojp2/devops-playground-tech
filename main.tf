@@ -1,8 +1,8 @@
 # main.tf
 
-#provider "aws" {
-  #region = "us-east-1"
-#}
+provider "aws" {
+  region = "us-east-1"
+}
 
 # Data sources to fetch existing resources
 #data "aws_vpc" "existing_vpc" {
