@@ -2,6 +2,20 @@
 
 provider "aws" {
   region = "us-east-1"
+  access_key = data.vault_aws_access_credentials.creds.access_key
+  secret_key = data.vault_aws_access_credentials.creds.secret_key
+}
+
+provider "vault" {
+  address = "http://127.0.0.1:8200"
+  auth_login {
+    path = "auth/approle/login"
+    method = "aws"
+    parameters = {
+      role_id = "92dd8c70-1b3c-5c91-d153-fe26deecc82c"
+      secret_id = "d012e43a-386a-4c34-4180-12c56d32f6ef"
+    }
+  }
 }
 
 # Data sources to fetch existing resources
