@@ -23,6 +23,8 @@
 
 provider "aws" {
   region = "us-east-1"
+  access_key = data.vault_aws_access_credentials.cred.access_key
+  secret_key = data.vault_aws_access_credentials.cred.secret_key
 }
 
 provider "vault" {
@@ -33,15 +35,15 @@ provider "vault" {
     path = "auth/approle/login"
 
     parameters = {
-      role_id = "f949e29a-0865-44e8-6e47-8a7aa9df2bf5"
-      secret_id = "faba1bf9-cf75-3e99-aba6-c2cf0b81f944"
+      role_id = "9ae356c0-48df-7e70-a7af-b5c6b043bbbc"
+      secret_id = "0466971f-4092-250b-d6ae-6f1325b40f21"
     }
   }
 }
 
-data "vault_kv_secret_v2" "example" {
-  mount = "kv" // change it according to your mount
-  name  = "test-secret" // change it according to your secret
+data "vault_aws_access_credentials" "cred" {
+  backend = "aws"
+  role = "terraform"
 }
 
 resource "aws_instance" "example" {
