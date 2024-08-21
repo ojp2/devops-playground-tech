@@ -1,22 +1,58 @@
 # main.tf
 
+# provider "aws" {
+#   region = "us-east-1"
+#   access_key = data.vault_aws_access_credentials.creds.access_key
+#   secret_key = data.vault_aws_access_credentials.creds.secret_key
+# }
+
+# provider "vault" {
+#   address = "http://127.0.0.1:8200"
+#   auth_login {
+#     path = "auth/approle/login"
+#     method = "aws"
+#     parameters = {
+#       role_id = "92dd8c70-1b3c-5c91-d153-fe26deecc82c"
+#       secret_id = "d012e43a-386a-4c34-4180-12c56d32f6ef"
+#     }
+#   }
+# }
+
+
+#main.tf
+
 provider "aws" {
   region = "us-east-1"
-  access_key = data.vault_aws_access_credentials.creds.access_key
-  secret_key = data.vault_aws_access_credentials.creds.secret_key
 }
 
 provider "vault" {
-  address = "http://127.0.0.1:8200"
+  address = "http://34.201.167.120:8200"
+  skip_child_token = true
+
   auth_login {
     path = "auth/approle/login"
-    method = "aws"
+
     parameters = {
-      role_id = "92dd8c70-1b3c-5c91-d153-fe26deecc82c"
-      secret_id = "d012e43a-386a-4c34-4180-12c56d32f6ef"
+      role_id = "f949e29a-0865-44e8-6e47-8a7aa9df2bf5"
+      secret_id = "faba1bf9-cf75-3e99-aba6-c2cf0b81f944"
     }
   }
 }
+
+data "vault_kv_secret_v2" "example" {
+  mount = "kv" // change it according to your mount
+  name  = "test-secret" // change it according to your secret
+}
+
+resource "aws_instance" "example" {
+  ami = "ami-0c7217cdde317cfec"
+  instance_type = "t2.micro"
+
+  tags = {
+    secret = data.vault_kv_secret_v2.example.data["username"]
+  }
+}
+
 
 # Data sources to fetch existing resources
 #data "aws_vpc" "existing_vpc" {
