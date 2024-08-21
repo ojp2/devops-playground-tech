@@ -50,10 +50,10 @@ resource "aws_instance" "example" {
   ami = "ami-0c7217cdde317cfec"
   instance_type = "t2.micro"
 
-  tags = {
-    secret = data.vault_kv_secret_v2.example.data["username"]
-  }
-}
+#   tags = {
+#     secret = data.vault_kv_secret_v2.example.data["username"]
+#   }
+# }
 
 
 # Data sources to fetch existing resources
