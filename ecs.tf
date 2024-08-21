@@ -46,9 +46,9 @@ data "vault_aws_access_credentials" "cred" {
   role = "terraform"
 }
 
-resource "aws_instance" "example" {
-  ami = "ami-0c7217cdde317cfec"
-  instance_type = "t2.micro"
+# resource "aws_instance" "example" {
+#   ami = "ami-0c7217cdde317cfec"
+#   instance_type = "t2.micro"
 
 #   tags = {
 #     secret = data.vault_kv_secret_v2.example.data["username"]
