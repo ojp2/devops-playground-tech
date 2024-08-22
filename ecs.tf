@@ -43,7 +43,7 @@ provider "vault" {
 
 data "vault_aws_access_credentials" "cred" {
   backend = "aws"
-  role = "terraform"
+  role = "full-access-role"
 }
 
 # resource "aws_instance" "example" {
