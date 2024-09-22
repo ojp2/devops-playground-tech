@@ -12,8 +12,8 @@ provider "vault" {
     path = "auth/approle/login"
 
     parameters = {
-      role_id = "78f9d8ea-ef00-3c37-e27a-4f50ae8f232c"
-      secret_id = "6b2a0f2c-23ae-7524-37bd-d3499933a4d5"
+      role_id = "ae45ef5f-0da5-9d51-94ea-1cb6884a0f8c"
+      secret_id = "5af2beea-72c8-fd0e-40fb-e0d163ef3ce6"
     }
   }
 }
