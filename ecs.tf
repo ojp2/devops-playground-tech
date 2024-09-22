@@ -21,31 +21,6 @@
 
 #main.tf
 
-provider "aws" {
-  region = "us-east-1"
-  access_key = data.vault_aws_access_credentials.cred.access_key
-  secret_key = data.vault_aws_access_credentials.cred.secret_key
-}
-
-provider "vault" {
-  address = "http://34.201.167.120:8200"
-  skip_child_token = true
-
-  auth_login {
-    path = "auth/approle/login"
-
-    parameters = {
-      role_id = "319cbffa-2408-8ce4-ebd0-98445c3200f7"
-      secret_id = "95cb9bb7-720b-74ca-4204-49f8671c76e6"
-    }
-  }
-}
-
-data "vault_aws_access_credentials" "cred" {
-  backend = "aws"
-  role = "full-access-role"
-}
-
 # resource "aws_instance" "example" {
 #   ami = "ami-0c7217cdde317cfec"
 #   instance_type = "t2.micro"
