@@ -13,12 +13,7 @@ provider "vault" {
 
     parameters = {
       role_id = "78f9d8ea-ef00-3c37-e27a-4f50ae8f232c"
-      secret_id = "6052bcb9-226d-4b58-eab8-5e35347c5d11"
+      secret_id = "6b2a0f2c-23ae-7524-37bd-d3499933a4d5"
     }
   }
-}
-
-data "vault_aws_access_credentials" "cred" {
-  backend = "aws"
-  role = "full-access-role"
 }
