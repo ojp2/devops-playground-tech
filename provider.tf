@@ -5,7 +5,7 @@ provider "aws" {
 }
 
 provider "vault" {
-  address = "http://54.159.124.27:8200/"
+  address = "http://35.171.188.220/:8200/"
   skip_child_token = true
 
   auth_login {
@@ -13,7 +13,7 @@ provider "vault" {
 
     parameters = {
       role_id = "3e3e9e86-c717-ed9d-25db-50ada78c3665"
-      secret_id = "60bc563a-46f0-faea-96e2-d1b5e74ddc44"
+      secret_id = "fb609287-6a45-d1e9-c000-253ea6da6e25"
     }
   }
 }
