@@ -13,7 +13,7 @@ provider "vault" {
 
     parameters = {
       role_id = "3e3e9e86-c717-ed9d-25db-50ada78c3665"
-      secret_id = "74021591-3f9a-12da-041b-7610d655afb1"
+      secret_id = "60bc563a-46f0-faea-96e2-d1b5e74ddc44"
     }
   }
 }
