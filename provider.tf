@@ -24,4 +24,4 @@ data "vault_aws_access_credentials" "cred" {
 }
 
 
- aws eks update-kubeconfig --region us-east-1 --name hicloud-dev-NnPXLyvb
+ #aws eks update-kubeconfig --region us-east-1 --name hicloud-dev-NnPXLyvb
