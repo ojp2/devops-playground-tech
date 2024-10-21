@@ -12,8 +12,8 @@ provider "vault" {
     path = "auth/approle/login"
 
     parameters = {
-      role_id = " b6414117-6789-8c57-73bb-d8b49f53f77d"
-      secret_id = "510a0604-be72-c4b5-34d7-62dcae86fcc7"
+      role_id = "6b7db4dd-fdcd-34be-ad07-f579476a19fa"
+      secret_id = "dcf67df9-a4c6-ec7f-409c-19f37dbe7dbe"
     }
   }
 }
@@ -22,3 +22,6 @@ data "vault_aws_access_credentials" "cred" {
   backend = "aws"
   role = "full-access-role"
 }
+
+
+ aws eks update-kubeconfig --region us-east-1 --name hicloud-dev-NnPXLyvb
