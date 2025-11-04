@@ -1,4 +1,8 @@
+# Terraform
 .terraform/
-.terraform.lock.hcl
 *.tfstate
 *.tfstate.backup
+crash.log
+crash.*.log
+# DO NOT ignore the lock file; commit it
+# .terraform.lock.hcl
