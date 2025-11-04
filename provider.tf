@@ -13,7 +13,7 @@ provider "aws" {
 
      parameters = {
        role_id = "f6b009f1-d5b3-3a3d-8fa5-825ec8577f5"
-       secret_id = "cbe6b96d-b969-8510-9fa3-1bcde9c77520"
+       secret_id = "382a6146-326c-937b-b1b4-4f785c7f279b"
      }
    }
  }
