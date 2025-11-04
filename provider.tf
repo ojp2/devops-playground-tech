@@ -12,8 +12,8 @@ provider "aws" {
      path = "auth/approle/login"
 
      parameters = {
-       role_id = "f6b009f1-d5b3-3a3d-8fa5-825ec8577f5"
-       secret_id = "382a6146-326c-937b-b1b4-4f785c7f279b"
+       role_id = "f6b009f1-d5b3-3a3d-8fa5-825ec8577f55"
+       secret_id = "09a1a52d-d54d-f771-9d16-c8a102b9b7e8"
      }
    }
  }
