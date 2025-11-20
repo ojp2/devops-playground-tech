@@ -1,0 +1,676 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "simple-web.fullname" . }}-html
+  labels:
+    app.kubernetes.io/name: {{ include "simple-web.name" . }}
+    app.kubernetes.io/instance: {{ .Release.Name }}
+data:
+  index.html: |-
+    <!DOCTYPE html>
+    <html lang="en">
+      <head>
+        <meta charset="UTF-8" />
+        <title>{{ .Values.pageTitle }}</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <style>
+          :root {
+            --bg: #020617;
+            --bg-card: #020617;
+            --bg-glow: #0f172a;
+            --accent: #22c55e;
+            --accent-soft: rgba(34, 197, 94, 0.18);
+            --accent-2: #38bdf8;
+            --text-main: #e5e7eb;
+            --text-muted: #9ca3af;
+            --border-subtle: rgba(148, 163, 184, 0.3);
+          }
+
+          * {
+            box-sizing: border-box;
+          }
+
+          body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: radial-gradient(circle at top, #0b1120 0, #020617 45%, #020617 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+          }
+
+          a {
+            color: var(--accent-2);
+            text-decoration: none;
+          }
+
+          a:hover {
+            text-decoration: underline;
+          }
+
+          .shell {
+            width: 100%;
+            max-width: 1100px;
+            padding: 2.5rem 1.5rem 2.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+          }
+
+          .glass {
+            border-radius: 1.5rem;
+            border: 1px solid var(--border-subtle);
+            background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.06), transparent 55%),
+                        radial-gradient(circle at bottom right, rgba(34, 197, 94, 0.08), transparent 60%),
+                        rgba(15, 23, 42, 0.92);
+            box-shadow:
+              0 18px 45px rgba(15, 23, 42, 0.9),
+              0 0 0 1px rgba(15, 23, 42, 0.6);
+            padding: 2rem 2rem 1.75rem;
+            position: relative;
+            overflow: hidden;
+          }
+
+          .glass::before {
+            content: "";
+            position: absolute;
+            inset: -30%;
+            background:
+              radial-gradient(circle at 10% 0%, rgba(56, 189, 248, 0.09) 0, transparent 55%),
+              radial-gradient(circle at 90% 100%, rgba(34, 197, 94, 0.12) 0, transparent 55%);
+            opacity: 0.75;
+            pointer-events: none;
+          }
+
+          .glass-inner {
+            position: relative;
+            z-index: 1;
+          }
+
+          .hero-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+            margin-bottom: 1.75rem;
+          }
+
+          .badge-row {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.18rem 0.7rem;
+            border-radius: 999px;
+            border: 1px solid rgba(148, 163, 184, 0.6);
+            background: rgba(15, 23, 42, 0.8);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.11em;
+            color: var(--text-muted);
+          }
+
+          .badge-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 999px;
+            background: radial-gradient(circle, var(--accent) 0, #16a34a 60%, transparent 65%);
+            box-shadow: 0 0 12px rgba(34, 197, 94, 0.9);
+          }
+
+          h1 {
+            font-size: 1.9rem;
+            margin: 0.55rem 0 0.35rem;
+            letter-spacing: 0.02em;
+          }
+
+          .hero-subtitle {
+            margin: 0;
+            font-size: 0.92rem;
+            color: var(--text-muted);
+          }
+
+          .hero-right {
+            text-align: right;
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+            align-items: flex-end;
+          }
+
+          .pill {
+            font-size: 0.72rem;
+            border-radius: 999px;
+            padding: 0.15rem 0.75rem;
+            border: 1px solid rgba(56, 189, 248, 0.6);
+            background: radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.2), transparent 60%);
+            color: var(--text-main);
+          }
+
+          .hero-metric {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+          }
+
+          .hero-metric span {
+            color: var(--accent-2);
+          }
+
+          /* CI/CD illustration banner */
+          .cicd-illustration {
+            margin-bottom: 1.6rem;
+            border-radius: 1.2rem;
+            overflow: hidden;
+            border: 1px solid rgba(148, 163, 184, 0.45);
+            background: radial-gradient(circle at top, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.98));
+          }
+
+          .cicd-illustration img {
+            width: 100%;
+            max-height: 400px;      /* 🔹 control the height here */
+            object-fit: cover;      /* 🔹 crop instead of squish */
+            object-position: center;
+            display: block;
+            opacity: 0.96;
+          }
+
+          .cicd-caption {
+            padding: 0.5rem 0.9rem 0.7rem;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+          }
+
+          .grid {
+            display: grid;
+            grid-template-columns: minmax(0, 2fr) minmax(0, 1.3fr);
+            gap: 1.75rem;
+          }
+
+          @media (max-width: 900px) {
+            .grid {
+              grid-template-columns: minmax(0, 1fr);
+            }
+            .hero-header {
+              flex-direction: column;
+              align-items: flex-start;
+            }
+            .hero-right {
+              align-items: flex-start;
+              text-align: left;
+            }
+          }
+
+          .stack-card {
+            border-radius: 1.25rem;
+            border: 1px solid rgba(148, 163, 184, 0.45);
+            background: radial-gradient(circle at top, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.96));
+            padding: 1.4rem 1.4rem 1.3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+          }
+
+          .stack-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+          }
+
+          .stack-title {
+            font-size: 0.98rem;
+          }
+
+          .stack-subtext {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+          }
+
+          .stack-chip-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            margin-top: 0.45rem;
+          }
+
+          .chip {
+            border-radius: 999px;
+            padding: 0.15rem 0.55rem;
+            font-size: 0.72rem;
+            border: 1px solid rgba(148, 163, 184, 0.5);
+            color: var(--text-muted);
+            background: rgba(15, 23, 42, 0.9);
+          }
+
+          .logo-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            align-items: center;
+          }
+
+          .logo-pill {
+            border-radius: 999px;
+            border: 1px solid rgba(148, 163, 184, 0.5);
+            padding: 0.25rem 0.55rem 0.25rem 0.3rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: rgba(15, 23, 42, 0.95);
+          }
+
+          .logo-pill img {
+            width: 18px;
+            height: 18px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 4px rgba(15, 23, 42, 0.9));
+          }
+
+          .logo-pill span {
+            font-size: 0.75rem;
+            color: var(--text-main);
+          }
+
+          .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+            margin-top: 0.75rem;
+          }
+
+          .timeline-item {
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr);
+            gap: 0.55rem 0.9rem;
+            align-items: flex-start;
+          }
+
+          .timeline-dot-wrap {
+            position: relative;
+            padding-top: 0.25rem;
+          }
+
+          .timeline-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 999px;
+            background: var(--accent);
+            box-shadow: 0 0 10px rgba(34, 197, 94, 0.9);
+          }
+
+          .timeline-dot-wrap::after {
+            content: "";
+            position: absolute;
+            top: 13px;
+            left: 4px;
+            width: 1px;
+            height: calc(100% - 13px);
+            background: linear-gradient(to bottom, rgba(148, 163, 184, 0.65), transparent);
+          }
+
+          .timeline-item:last-child .timeline-dot-wrap::after {
+            display: none;
+          }
+
+          .timeline-title {
+            font-size: 0.86rem;
+          }
+
+          .timeline-body {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+          }
+
+          .right-card {
+            border-radius: 1.25rem;
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            background: radial-gradient(circle at top, rgba(34, 197, 94, 0.12), transparent 55%),
+                        rgba(15, 23, 42, 0.96);
+            padding: 1.35rem 1.4rem 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+          }
+
+          .right-tag {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+          }
+
+          .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.85rem;
+          }
+
+          .metric {
+            border-radius: 0.85rem;
+            border: 1px solid rgba(148, 163, 184, 0.4);
+            background: rgba(15, 23, 42, 0.9);
+            padding: 0.85rem 0.9rem 0.78rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+          }
+
+          .metric-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+          }
+
+          .metric-value {
+            font-size: 1rem;
+          }
+
+          .metric-delta {
+            font-size: 0.72rem;
+            color: var(--accent);
+          }
+
+          .metric-delta.bad {
+            color: #f97373;
+          }
+
+          .footer {
+            margin-top: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+          }
+
+          .footer strong {
+            color: var(--accent-2);
+            font-weight: 500;
+          }
+
+          .footer span {
+            white-space: nowrap;
+          }
+
+          /* Definitions area */
+          .definitions {
+            margin-top: 1.7rem;
+            border-top: 1px solid rgba(148, 163, 184, 0.35);
+            padding-top: 1.1rem;
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.2fr);
+            gap: 1rem;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+          }
+
+          .definitions h3 {
+            margin: 0 0 0.4rem;
+            font-size: 0.8rem;
+            color: var(--text-main);
+          }
+
+          .definitions ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+          }
+
+          .definitions li {
+            margin-bottom: 0.25rem;
+          }
+
+          @media (max-width: 800px) {
+            .definitions {
+              grid-template-columns: minmax(0, 1fr);
+            }
+          }
+        </style>
+      </head>
+      <body>
+        <main class="shell">
+          <section class="glass">
+            <div class="glass-inner">
+              <header class="hero-header">
+                <div>
+                  <div class="badge-row">
+                    <div class="badge-dot"></div>
+                    <span>Local DevOps Playground</span>
+                  </div>
+                  <h1>{{ .Values.pageTitle }}</h1>
+                  <p class="hero-subtitle">
+                    {{ .Values.pageBody }}
+                  </p>
+                </div>
+                <div class="hero-right">
+                  <div class="pill">
+                    <a href="https://kubernetes.io/docs/concepts/cluster-administration/networking/" target="_blank" rel="noreferrer">
+                      kind · Ingress · Helm
+                    </a>
+                  </div>
+                  <div class="hero-metric">
+                    Status: <span>Traffic routed through Ingress ✔</span>
+                  </div>
+                </div>
+              </header>
+
+              <!-- CI/CD illustration banner -->
+              <section class="cicd-illustration">
+                <img
+                  src="https://images.pexels.com/photos/3861964/pexels-photo-3861964.jpeg"
+                  alt="DevOps CI/CD flow illustration"
+                />
+                <div class="cicd-caption">
+                  A visual of a typical <a href="https://en.wikipedia.org/wiki/CI/CD" target="_blank" rel="noreferrer">CI/CD pipeline</a>:
+                  code → build → test → deploy → observe → improve.
+                </div>
+              </section>
+
+              <section class="grid">
+                <article class="stack-card">
+                  <header class="stack-header">
+                    <div>
+                      <div class="stack-title">DevOps stack running in this cluster</div>
+                      <p class="stack-subtext">
+                        A tiny lab for testing <a href="https://kubernetes.io/" target="_blank" rel="noreferrer">Kubernetes</a>,
+                        <a href="https://kubernetes.github.io/ingress-nginx/" target="_blank" rel="noreferrer">Ingress</a>,
+                        and <a href="https://helm.sh/" target="_blank" rel="noreferrer">Helm</a>-based deployments.
+                      </p>
+                    </div>
+                  </header>
+
+                  <div class="logo-row">
+                    <div class="logo-pill">
+                      <img
+                        src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kubernetes/kubernetes-plain.svg"
+                        alt="Kubernetes"
+                      />
+                      <span>
+                        <a href="https://kubernetes.io/docs/home/" target="_blank" rel="noreferrer">Kubernetes</a>
+                      </span>
+                    </div>
+                    <div class="logo-pill">
+                      <img
+                        src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg"
+                        alt="Docker"
+                      />
+                      <span>
+                        <a href="https://kind.sigs.k8s.io/" target="_blank" rel="noreferrer">Docker / kind</a>
+                      </span>
+                    </div>
+                    <div class="logo-pill">
+                      <img
+                        src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nginx/nginx-original.svg"
+                        alt="NGINX"
+                      />
+                      <span>
+                        <a href="https://kubernetes.github.io/ingress-nginx/" target="_blank" rel="noreferrer">Ingress</a>
+                      </span>
+                    </div>
+                    <div class="logo-pill">
+                      <img
+                        src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg"
+                        alt="GitHub"
+                      />
+                      <span>
+                        <a href="https://about.gitlab.com/topics/gitops/" target="_blank" rel="noreferrer">GitOps ready</a>
+                      </span>
+                    </div>
+                  </div>
+
+                  <div class="stack-chip-row">
+                    <div class="chip">
+                      <a href="https://kubernetes.io/docs/concepts/overview/working-with-objects/kubernetes-objects/" target="_blank" rel="noreferrer">
+                        Declarative deploys
+                      </a>
+                    </div>
+                    <div class="chip">
+                      <a href="https://helm.sh/docs/chart_template_guide/" target="_blank" rel="noreferrer">
+                        Helm templating
+                      </a>
+                    </div>
+                    <div class="chip">
+                      <a href="https://martinfowler.com/bliki/BlueGreenDeployment.html" target="_blank" rel="noreferrer">
+                        Blue/green friendly
+                      </a>
+                    </div>
+                    <div class="chip">
+                      <a href="https://kubernetes.github.io/ingress-nginx/user-guide/basic-usage/" target="_blank" rel="noreferrer">
+                        Perfect for Ingress tests
+                      </a>
+                    </div>
+                  </div>
+
+                  <div class="timeline">
+                    <div class="timeline-item">
+                      <div class="timeline-dot-wrap">
+                        <div class="timeline-dot"></div>
+                      </div>
+                      <div>
+                        <div class="timeline-title">1. Traffic hits Ingress</div>
+                        <div class="timeline-body">
+                          Browser → <code>nginx-controller</code> Service → Ingress rule (this
+                          <a href="https://kubernetes.io/docs/concepts/services-networking/ingress/" target="_blank" rel="noreferrer">host / path</a>).
+                        </div>
+                      </div>
+                    </div>
+                    <div class="timeline-item">
+                      <div class="timeline-dot-wrap">
+                        <div class="timeline-dot"></div>
+                      </div>
+                      <div>
+                        <div class="timeline-title">2. Routed to Service & Pod</div>
+                        <div class="timeline-body">
+                          Ingress forwards to a
+                          <a href="https://kubernetes.io/docs/concepts/services-networking/service/" target="_blank" rel="noreferrer">ClusterIP Service</a>
+                          which load-balances across your NGINX pod(s).
+                        </div>
+                      </div>
+                    </div>
+                    <div class="timeline-item">
+                      <div class="timeline-dot-wrap">
+                        <div class="timeline-dot"></div>
+                      </div>
+                      <div>
+                        <div class="timeline-title">3. Static HTML served from ConfigMap</div>
+                        <div class="timeline-body">
+                          The page you&apos;re reading is mounted from a
+                          <a href="https://kubernetes.io/docs/concepts/configuration/configmap/" target="_blank" rel="noreferrer">ConfigMap</a>
+                          into the NGINX container.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <aside class="right-card">
+                  <div class="right-tag">Cluster snapshot</div>
+                  <div class="metric-grid">
+                    <div class="metric">
+                      <div class="metric-label">Environment</div>
+                      <div class="metric-value">local-kind</div>
+                      <div class="metric-delta">Safe DevOps experiments</div>
+                    </div>
+                    <div class="metric">
+                      <div class="metric-label">Ingress</div>
+                      <div class="metric-value">nginx</div>
+                      <div class="metric-delta">Host &amp; path based routing</div>
+                    </div>
+                    <div class="metric">
+                      <div class="metric-label">Deployment</div>
+                      <div class="metric-value">simple-web</div>
+                      <div class="metric-delta">Backed by 1 replica</div>
+                    </div>
+                    <div class="metric">
+                      <div class="metric-label">Config origin</div>
+                      <div class="metric-value">Helm</div>
+                      <div class="metric-delta">
+                        <a href="https://helm.sh/docs/topics/charts/" target="_blank" rel="noreferrer">Chart-driven config</a>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="footer">
+                    <span>Next step: hook this into CI/CD →</span>
+                    <span><strong>DevOps sandbox</strong> · running via Ingress</span>
+                  </div>
+                </aside>
+              </section>
+
+              <!-- Definitions / quick links -->
+              <section class="definitions">
+                <div>
+                  <h3>Core Kubernetes concepts</h3>
+                  <ul>
+                    <li>
+                      <a href="https://kubernetes.io/docs/concepts/workloads/controllers/deployment/" target="_blank" rel="noreferrer">
+                        Deployment
+                      </a> – manages replicas of your app Pods.
+                    </li>
+                    <li>
+                      <a href="https://kubernetes.io/docs/concepts/services-networking/service/" target="_blank" rel="noreferrer">
+                        Service
+                      </a> – stable virtual IP in front of Pods.
+                    </li>
+                    <li>
+                      <a href="https://kubernetes.io/docs/concepts/services-networking/ingress/" target="_blank" rel="noreferrer">
+                        Ingress
+                      </a> – routes external HTTP(S) traffic into Services.
+                    </li>
+                    <li>
+                      <a href="https://kubernetes.io/docs/concepts/configuration/configmap/" target="_blank" rel="noreferrer">
+                        ConfigMap
+                      </a> – injects configuration (like this HTML) into Pods.
+                    </li>
+                  </ul>
+                </div>
+                <div>
+                  <h3>DevOps &amp; CI/CD terms</h3>
+                  <ul>
+                    <li>
+                      <a href="https://en.wikipedia.org/wiki/DevOps" target="_blank" rel="noreferrer">
+                        DevOps
+                      </a> – culture combining <strong>Dev</strong>elopment &amp; <strong>Op</strong>erations.
+                    </li>
+                    <li>
+                      <a href="https://en.wikipedia.org/wiki/CI/CD" target="_blank" rel="noreferrer">
+                        CI/CD
+                      </a> – Continuous Integration &amp; Continuous Delivery/Deployment.
+                    </li>
+                    <li>
+                      <a href="https://helm.sh/" target="_blank" rel="noreferrer">
+                        Helm
+                      </a> – package manager &amp; templating engine for Kubernetes.
+                    </li>
+                    <li>
+                      <a href="https://about.gitlab.com/topics/gitops/" target="_blank" rel="noreferrer">
+                        GitOps
+                      </a> – use Git as the source of truth for infrastructure &amp; app state.
+                    </li>
+                  </ul>
+                </div>
+              </section>
+            </div>
+          </section>
+        </main>
+      </body>
+    </html>

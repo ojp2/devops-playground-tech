@@ -1,0 +1,31 @@
+# simple-web/values.yaml
+replicaCount: 1
+
+image:
+  repository: nginx
+  tag: "1.27-alpine"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+
+ingress:
+  enabled: true
+  className: "nginx"          # ingress-nginx IngressClass
+  annotations: {}
+  hosts:
+    - host: app.localtest.me  # works on kind via 127.0.0.1
+      paths:
+        - path: /
+          pathType: Prefix
+  tls: []                     # no TLS for now
+
+resources: {}
+
+nodeSelector: {}
+tolerations: []
+affinity: {}
+
+pageTitle: "Devops Mindset is the key"
+pageBody: "a good engineer knows how to copy whereas a great engineer knows where to paste!"
